@@ -1,5 +1,5 @@
 using Orleans;
-using Turbo.Primitives.Players.Enums.Wallet;
+using Turbo.Primitives.Players.Wallet;
 
 namespace Turbo.Primitives.Players.Snapshots;
 
@@ -10,11 +10,8 @@ public sealed record WalletCurrencySnapshot
     public required int Id { get; init; }
 
     [Id(1)]
-    public required CurrencyType CurrencyType { get; init; }
+    public required CurrencyKind CurrencyKind { get; init; }
 
     [Id(2)]
-    public required int? ActivityPointType { get; init; }
-
-    [Id(3)]
     public required int Amount { get; init; }
 }
