@@ -1499,10 +1499,6 @@ namespace Turbo.Database.Migrations
                         .HasDefaultValue(0)
                         .HasColumnName("status");
 
-                    b.Property<int?>("RoomChatStyleId")
-                        .HasColumnType("int")
-                        .HasColumnName("room_chat_style_id");
-
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("datetime(6)")
@@ -1621,6 +1617,153 @@ namespace Turbo.Database.Migrations
                         .IsUnique();
 
                     b.ToTable("player_outfits");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Players.PlayerSettingsEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ChatBubbleWidth")
+                        .HasColumnType("int")
+                        .HasDefaultValue(1)
+                        .HasColumnName("chat_bubble_width");
+
+                    b.Property<int>("ChatFontSize")
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("chat_font_size");
+
+                    b.Property<int>("ChatMode")
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("chat_mode");
+
+                    b.Property<int>("ChatScrollSpeed")
+                        .HasColumnType("int")
+                        .HasDefaultValue(1)
+                        .HasColumnName("chat_scroll_speed");
+
+                    b.Property<int>("ChatStyleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("chat_style_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("deleted_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlComputedColumn(b.Property<DateTime?>("DeletedAt"));
+
+                    b.Property<int>("FurniVolume")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(100)
+                        .HasColumnName("furni_volume");
+
+                    b.Property<int>("GenericVolume")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(100)
+                        .HasColumnName("generic_volume");
+
+                    b.Property<int>("PlayerEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("player_id");
+
+                    b.Property<bool>("RoomCameraFollowDisabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("room_camera_follow_disabled");
+
+                    b.Property<bool>("RoomInvitesIgnored")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("room_invites_ignored");
+
+                    b.Property<int>("TraxVolume")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(100)
+                        .HasColumnName("trax_volume");
+
+                    b.Property<int>("UIFlags")
+                        .HasColumnType("int")
+                        .HasDefaultValue(3)
+                        .HasColumnName("ui_flags");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("updated_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlComputedColumn(b.Property<DateTime>("UpdatedAt"));
+
+                    b.Property<bool>("WiredInspectButton")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("wired_inspect_button");
+
+                    b.Property<bool>("WiredMenuButton")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("wired_menu_button");
+
+                    b.Property<bool>("WiredPlayTestMode")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("wired_play_test_mode");
+
+                    b.Property<bool>("WiredShowAllNotifications")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(true)
+                        .HasColumnName("wired_show_all_notifications");
+
+                    b.Property<string>("WiredUIStyle")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasDefaultValue("")
+                        .HasColumnName("wired_ui_style");
+
+                    b.Property<int>("WiredVariableSyntaxMode")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1)
+                        .HasColumnName("wired_variable_syntax_mode");
+
+                    b.Property<bool>("WiredWhisperDisabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("wired_whisper_disabled");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerEntityId")
+                        .IsUnique();
+
+                    b.ToTable("player_settings");
                 });
 
             modelBuilder.Entity("Turbo.Database.Entities.Room.RoomBanEntity", b =>
@@ -1766,31 +1909,10 @@ namespace Turbo.Database.Migrations
                         .HasDefaultValue(0)
                         .HasColumnName("ban_type");
 
-                    b.Property<int>("ChatBubbleType")
-                        .HasColumnType("int")
-                        .HasDefaultValue(1)
-                        .HasColumnName("chat_bubble_type");
-
-                    b.Property<int>("ChatDistance")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(50)
-                        .HasColumnName("chat_distance");
-
                     b.Property<int>("ChatFloodType")
                         .HasColumnType("int")
                         .HasDefaultValue(2)
                         .HasColumnName("chat_flood_type");
-
-                    b.Property<int>("ChatModeType")
-                        .HasColumnType("int")
-                        .HasDefaultValue(0)
-                        .HasColumnName("chat_mode_type");
-
-                    b.Property<int>("ChatSpeedType")
-                        .HasColumnType("int")
-                        .HasDefaultValue(1)
-                        .HasColumnName("chat_speed_type");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
@@ -2586,6 +2708,17 @@ namespace Turbo.Database.Migrations
                 {
                     b.HasOne("Turbo.Database.Entities.Players.PlayerEntity", "PlayerEntity")
                         .WithMany("PlayerOutfits")
+                        .HasForeignKey("PlayerEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PlayerEntity");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Players.PlayerSettingsEntity", b =>
+                {
+                    b.HasOne("Turbo.Database.Entities.Players.PlayerEntity", "PlayerEntity")
+                        .WithMany()
                         .HasForeignKey("PlayerEntityId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
