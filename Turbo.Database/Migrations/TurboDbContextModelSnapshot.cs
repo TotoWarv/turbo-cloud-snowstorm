@@ -2087,6 +2087,24 @@ namespace Turbo.Database.Migrations
                         .HasDefaultValue(-1)
                         .HasColumnName("wall_height");
 
+                    b.Property<int>("WiredModifyPermissionMask")
+                        .HasColumnType("int")
+                        .HasDefaultValue(2)
+                        .HasColumnName("wired_modify_permission_mask");
+
+                    b.Property<int>("WiredReadPermissionMask")
+                        .HasColumnType("int")
+                        .HasDefaultValue(2)
+                        .HasColumnName("wired_read_permission_mask");
+
+                    b.Property<string>("WiredTimezone")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)")
+                        .HasDefaultValue("UTC")
+                        .HasColumnName("wired_timezone");
+
                     b.HasKey("Id");
 
                     b.HasIndex("NavigatorCategoryEntityId");
