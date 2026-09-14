@@ -1680,6 +1680,12 @@ namespace Turbo.Database.Migrations
                         .HasDefaultValue(100)
                         .HasColumnName("generic_volume");
 
+                    b.Property<int>("OnlineIndicatorPreference")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("online_indicator_preference");
+
                     b.Property<int>("PlayerEntityId")
                         .HasColumnType("int")
                         .HasColumnName("player_id");
@@ -1938,11 +1944,41 @@ namespace Turbo.Database.Migrations
                         .HasDefaultValue(0)
                         .HasColumnName("door_mode");
 
+                    b.Property<bool>("HiddenByBc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("hidden_by_bc");
+
                     b.Property<bool>("HideWalls")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("tinyint(1)")
                         .HasDefaultValue(false)
                         .HasColumnName("hide_walls");
+
+                    b.Property<bool>("IdleAutokickEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("idle_autokick_enabled");
+
+                    b.Property<int>("IdleAutokickTimeoutSeconds")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("idle_autokick_timeout_seconds");
+
+                    b.Property<bool>("IdleSleepEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("idle_sleep_enabled");
+
+                    b.Property<int>("IdleSleepTimeoutSeconds")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("idle_sleep_timeout_seconds");
 
                     b.Property<int>("KickType")
                         .HasColumnType("int")
@@ -1955,6 +1991,18 @@ namespace Turbo.Database.Migrations
                         .HasColumnName("last_active");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("LastActive"));
+
+                    b.Property<bool>("LeaveOnDoorTile")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("leave_on_door_tile");
+
+                    b.Property<bool>("MuteAllPets")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("mute_all_pets");
 
                     b.Property<int>("MuteType")
                         .HasColumnType("int")
