@@ -2807,6 +2807,10 @@ namespace Turbo.Database.Migrations
                         .HasDefaultValue(0)
                         .HasColumnName("gender");
 
+                    b.Property<DateTime?>("LastLoginAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("last_login");
+
                     b.Property<string>("Motto")
                         .HasMaxLength(512)
                         .HasColumnType("varchar(512)")
@@ -3178,6 +3182,12 @@ namespace Turbo.Database.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlComputedColumn(b.Property<DateTime?>("DeletedAt"));
 
+                    b.Property<bool>("FriendRequestsDisabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("friend_requests_disabled");
+
                     b.Property<int>("FurniVolume")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
@@ -3238,6 +3248,12 @@ namespace Turbo.Database.Migrations
                     b.Property<int>("PlayerEntityId")
                         .HasColumnType("int")
                         .HasColumnName("player_id");
+
+                    b.Property<bool>("ProfileHidden")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("profile_hidden");
 
                     b.Property<bool>("RoomCameraFollowDisabled")
                         .ValueGeneratedOnAdd()
