@@ -3974,6 +3974,20 @@ namespace Turbo.Database.Migrations
                     b.ToTable("player_unseen_items");
                 });
 
+            modelBuilder.Entity("Turbo.Database.Entities.Players.WalletCreditReceiptEntity", b =>
+                {
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(128)
+                        .HasColumnType("varchar(128)");
+
+                    b.HasKey("PlayerId", "Reference");
+
+                    b.ToTable("wallet_credit_receipts");
+                });
+
             modelBuilder.Entity("Turbo.Database.Entities.Room.CommandLogEntity", b =>
                 {
                     b.Property<int>("Id")
