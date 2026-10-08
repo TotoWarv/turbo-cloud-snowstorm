@@ -1,11 +1,13 @@
 using Turbo.Primitives.Rooms.Enums.Wired;
+using Turbo.Primitives.Rooms.Wired;
+using Turbo.Primitives.Rooms.Wired.Variable;
 using Turbo.Rooms.Grains;
 
 namespace Turbo.Rooms.Wired.Variables.Context;
 
 /// <summary>
-/// How many furni the stack has selected. It reports zero for now: the count is in the
-/// selector pool of the running stack, and a variable is read without one.
+/// How many furni the stack's selectors picked. The Wired Faculty tutorial "Stacking unstackable
+/// furni" (15/03/2025) multiplies a magic stack tile's altitude by it.
 /// </summary>
 public sealed class ContextSelectorFurniCountVariable(RoomGrain roomGrain)
     : ContextVariable(roomGrain)
@@ -16,4 +18,7 @@ public sealed class ContextSelectorFurniCountVariable(RoomGrain roomGrain)
     protected override ushort Order => 10;
     protected override WiredVariableFlags Flags =>
         WiredVariableFlags.HasValue | WiredVariableFlags.AlwaysAvailable;
+
+    protected override WiredVariableValue GetValueForSelection(IWiredSelectionSet selectorPool) =>
+        selectorPool.SelectedFurniIds.Count;
 }
