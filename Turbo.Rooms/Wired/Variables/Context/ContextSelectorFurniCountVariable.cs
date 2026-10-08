@@ -19,6 +19,6 @@ public sealed class ContextSelectorFurniCountVariable(RoomGrain roomGrain)
     protected override WiredVariableFlags Flags =>
         WiredVariableFlags.HasValue | WiredVariableFlags.AlwaysAvailable;
 
-    protected override WiredVariableValue GetValueForSelection(IWiredSelectionSet selectorPool) =>
-        selectorPool.SelectedFurniIds.Count;
+    protected override WiredVariableValue GetValueForExecution(WiredRunningExecution execution) =>
+        execution.SelectorPool.SelectedFurniIds.Count;
 }
