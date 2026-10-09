@@ -1037,6 +1037,121 @@ namespace Turbo.Database.Migrations
                     b.ToTable("ltd_series");
                 });
 
+            modelBuilder.Entity("Turbo.Database.Entities.Catalog.VoucherEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BadgeCode")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)")
+                        .HasColumnName("badge_code");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<int>("Credits")
+                        .HasColumnType("int")
+                        .HasColumnName("credits");
+
+                    b.Property<int>("CurrencyAmount")
+                        .HasColumnType("int")
+                        .HasColumnName("currency_amount");
+
+                    b.Property<int?>("CurrencyTypeEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("currency_type_id");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("tinyint(1)")
+                        .HasColumnName("enabled");
+
+                    b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("expires_at");
+
+                    b.Property<int?>("FurnitureDefinitionEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("furniture_definition_id");
+
+                    b.Property<int>("FurnitureQuantity")
+                        .HasColumnType("int")
+                        .HasColumnName("furniture_quantity");
+
+                    b.Property<int?>("MaxUses")
+                        .HasColumnType("int")
+                        .HasColumnName("max_uses");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("note");
+
+                    b.Property<int>("Uses")
+                        .HasColumnType("int")
+                        .HasColumnName("uses");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("CurrencyTypeEntityId");
+
+                    b.HasIndex("FurnitureDefinitionEntityId");
+
+                    b.ToTable("vouchers");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Catalog.VoucherRedemptionEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<int>("PlayerEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("player_id");
+
+                    b.Property<int>("VoucherEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("voucher_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerEntityId");
+
+                    b.HasIndex("VoucherEntityId", "PlayerEntityId")
+                        .IsUnique();
+
+                    b.ToTable("voucher_redemptions");
+                });
+
             modelBuilder.Entity("Turbo.Database.Entities.Furniture.BuildersClubFurnitureEntity", b =>
                 {
                     b.Property<int>("RoomEntityId")
@@ -6014,6 +6129,42 @@ namespace Turbo.Database.Migrations
                         .IsRequired();
 
                     b.Navigation("CatalogProduct");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Catalog.VoucherEntity", b =>
+                {
+                    b.HasOne("Turbo.Database.Entities.Catalog.CurrencyTypeEntity", "CurrencyTypeEntity")
+                        .WithMany()
+                        .HasForeignKey("CurrencyTypeEntityId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Turbo.Database.Entities.Furniture.FurnitureDefinitionEntity", "FurnitureDefinitionEntity")
+                        .WithMany()
+                        .HasForeignKey("FurnitureDefinitionEntityId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CurrencyTypeEntity");
+
+                    b.Navigation("FurnitureDefinitionEntity");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Catalog.VoucherRedemptionEntity", b =>
+                {
+                    b.HasOne("Turbo.Database.Entities.Players.PlayerEntity", "PlayerEntity")
+                        .WithMany()
+                        .HasForeignKey("PlayerEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Turbo.Database.Entities.Catalog.VoucherEntity", "VoucherEntity")
+                        .WithMany()
+                        .HasForeignKey("VoucherEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PlayerEntity");
+
+                    b.Navigation("VoucherEntity");
                 });
 
             modelBuilder.Entity("Turbo.Database.Entities.Furniture.BuildersClubFurnitureEntity", b =>
