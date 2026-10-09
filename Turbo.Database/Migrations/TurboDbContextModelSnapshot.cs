@@ -2864,6 +2864,15 @@ namespace Turbo.Database.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
 
+                    b.Property<string>("ExtraDataId")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)")
+                        .HasColumnName("extra_data_id");
+
+                    b.Property<int?>("ItemEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("item_id");
+
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasMaxLength(1000)
@@ -2897,6 +2906,12 @@ namespace Turbo.Database.Migrations
                         .HasColumnType("tinyint(1)")
                         .HasDefaultValue(false)
                         .HasColumnName("sanctioned");
+
+                    b.Property<int>("Source")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("source");
 
                     b.Property<int>("TopicId")
                         .HasColumnType("int")
