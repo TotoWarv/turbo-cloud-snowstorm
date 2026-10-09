@@ -5503,7 +5503,7 @@ namespace Turbo.Database.Migrations
                     b.Property<int>("ActionType")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
-                        .HasDefaultValue(0)
+                        .HasDefaultValue(1)
                         .HasColumnName("action_type");
 
                     b.Property<int>("BanDurationSeconds")
