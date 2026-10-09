@@ -775,6 +775,46 @@ namespace Turbo.Database.Migrations
                     b.ToTable("catalog_pages");
                 });
 
+            modelBuilder.Entity("Turbo.Database.Entities.Catalog.CatalogPageExpiryEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CatalogPageEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("page_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("expires_at");
+
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("image");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CatalogPageEntityId")
+                        .IsUnique();
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.ToTable("catalog_page_expiries");
+                });
+
             modelBuilder.Entity("Turbo.Database.Entities.Catalog.CatalogProductEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -5916,6 +5956,17 @@ namespace Turbo.Database.Migrations
                         .HasForeignKey("ParentEntityId");
 
                     b.Navigation("ParentEntity");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Catalog.CatalogPageExpiryEntity", b =>
+                {
+                    b.HasOne("Turbo.Database.Entities.Catalog.CatalogPageEntity", "CatalogPageEntity")
+                        .WithMany()
+                        .HasForeignKey("CatalogPageEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CatalogPageEntity");
                 });
 
             modelBuilder.Entity("Turbo.Database.Entities.Catalog.CatalogProductEntity", b =>
