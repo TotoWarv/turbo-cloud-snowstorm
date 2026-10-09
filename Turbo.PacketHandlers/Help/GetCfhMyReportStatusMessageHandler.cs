@@ -2,12 +2,15 @@ using System.Threading;
 using System.Threading.Tasks;
 using Turbo.Messages.Registry;
 using Turbo.Primitives.Messages.Incoming.Help;
-using Turbo.Primitives.Messages.Outgoing.Callforhelp;
+using Turbo.Primitives.Moderation;
 
 namespace Turbo.PacketHandlers.Help;
 
-public class GetCfhMyReportStatusMessageHandler : IMessageHandler<GetCfhMyReportStatusMessage>
+public class GetCfhMyReportStatusMessageHandler(ICallForHelpService callForHelp)
+    : IMessageHandler<GetCfhMyReportStatusMessage>
 {
+    private readonly ICallForHelpService _callForHelp = callForHelp;
+
     public async ValueTask HandleAsync(
         GetCfhMyReportStatusMessage message,
         MessageContext ctx,
@@ -17,8 +20,6 @@ public class GetCfhMyReportStatusMessageHandler : IMessageHandler<GetCfhMyReport
         if (ctx.PlayerId <= 0)
             return;
 
-        // Calls for help are not stored yet, so the player has made none the server knows of.
-        await ctx.SendComposerAsync(new MyCfhReportStatusMessageComposer { Reports = [] }, ct)
-            .ConfigureAwait(false);
+        await ctx.SendMyCfhReportStatusAsync(_callForHelp, ct).ConfigureAwait(false);
     }
 }

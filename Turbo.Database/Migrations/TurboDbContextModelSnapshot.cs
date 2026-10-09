@@ -2783,6 +2783,132 @@ namespace Turbo.Database.Migrations
                     b.ToTable("messenger_requests");
                 });
 
+            modelBuilder.Entity("Turbo.Database.Entities.Moderation.CfhReportChatLineEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<int>("PlayerEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("player_id");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("int")
+                        .HasColumnName("position");
+
+                    b.Property<int>("ReportEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("report_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReportEntityId", "Position");
+
+                    b.ToTable("cfh_report_chat_lines");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Moderation.CfhReportEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("AppealCreatedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("appeal_created_at");
+
+                    b.Property<DateTime?>("AppealResolvedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("appeal_resolved_at");
+
+                    b.Property<byte>("AppealStatus")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint unsigned")
+                        .HasDefaultValue((byte)0)
+                        .HasColumnName("appeal_status");
+
+                    b.Property<bool>("AutoModerated")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("auto_moderated");
+
+                    b.Property<DateTime?>("ClosedAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("closed_at");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)")
+                        .HasColumnName("message");
+
+                    b.Property<int?>("ReportedEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("reported_id");
+
+                    b.Property<string>("ReporterEmail")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("reporter_email");
+
+                    b.Property<int>("ReporterEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("reporter_id");
+
+                    b.Property<string>("ReporterName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("reporter_name");
+
+                    b.Property<int?>("RoomEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("room_id");
+
+                    b.Property<bool>("Sanctioned")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("sanctioned");
+
+                    b.Property<int>("TopicId")
+                        .HasColumnType("int")
+                        .HasColumnName("topic_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReporterEntityId", "ClosedAt");
+
+                    b.ToTable("cfh_reports");
+                });
+
             modelBuilder.Entity("Turbo.Database.Entities.Moderation.CfhTopicEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -6319,6 +6445,17 @@ namespace Turbo.Database.Migrations
                     b.Navigation("RequestedPlayerEntity");
                 });
 
+            modelBuilder.Entity("Turbo.Database.Entities.Moderation.CfhReportChatLineEntity", b =>
+                {
+                    b.HasOne("Turbo.Database.Entities.Moderation.CfhReportEntity", "Report")
+                        .WithMany("ChatLines")
+                        .HasForeignKey("ReportEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Report");
+                });
+
             modelBuilder.Entity("Turbo.Database.Entities.Permissions.PermissionGroupMetaEntity", b =>
                 {
                     b.HasOne("Turbo.Database.Entities.Permissions.PermissionGroupEntity", "GroupEntity")
@@ -6883,6 +7020,11 @@ namespace Turbo.Database.Migrations
             modelBuilder.Entity("Turbo.Database.Entities.Gamedata.GamedataChangeSetEntity", b =>
                 {
                     b.Navigation("Changes");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Moderation.CfhReportEntity", b =>
+                {
+                    b.Navigation("ChatLines");
                 });
 
             modelBuilder.Entity("Turbo.Database.Entities.Permissions.PermissionGroupEntity", b =>
