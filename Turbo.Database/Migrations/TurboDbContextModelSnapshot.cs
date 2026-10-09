@@ -3771,8 +3771,8 @@ namespace Turbo.Database.Migrations
                         .HasColumnType("varchar(100)");
 
                     b.Property<string>("Kind")
-                        .HasMaxLength(8)
-                        .HasColumnType("varchar(8)");
+                        .HasMaxLength(16)
+                        .HasColumnType("varchar(16)");
 
                     b.Property<bool>("Accepted")
                         .HasColumnType("tinyint(1)");
