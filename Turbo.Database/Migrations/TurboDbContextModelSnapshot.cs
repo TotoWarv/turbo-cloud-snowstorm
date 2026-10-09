@@ -2223,6 +2223,122 @@ namespace Turbo.Database.Migrations
                     b.ToTable("guild_members");
                 });
 
+            modelBuilder.Entity("Turbo.Database.Entities.Hotel.CommunityGoalContributionEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<int>("GoalEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("goal_id");
+
+                    b.Property<int>("PlayerEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("player_id");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int")
+                        .HasColumnName("score");
+
+                    b.Property<int>("SideOne")
+                        .HasColumnType("int")
+                        .HasColumnName("side_one");
+
+                    b.Property<int>("SideTwo")
+                        .HasColumnType("int")
+                        .HasColumnName("side_two");
+
+                    b.Property<int?>("VotedSide")
+                        .HasColumnType("int")
+                        .HasColumnName("voted_side");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerEntityId");
+
+                    b.HasIndex("GoalEntityId", "PlayerEntityId")
+                        .IsUnique();
+
+                    b.HasIndex("GoalEntityId", "Score");
+
+                    b.ToTable("community_goal_contributions");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Hotel.CommunityGoalEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<DateTime>("EndsAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("ends_at");
+
+                    b.Property<string>("LevelScores")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("level_scores");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("int")
+                        .HasColumnName("mode");
+
+                    b.Property<string>("RewardRanks")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("reward_ranks");
+
+                    b.Property<int?>("SideOnePageId")
+                        .HasColumnType("int")
+                        .HasColumnName("side_one_page_id");
+
+                    b.Property<int?>("SideTwoPageId")
+                        .HasColumnType("int")
+                        .HasColumnName("side_two_page_id");
+
+                    b.Property<DateTime>("StartsAt")
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("starts_at");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("StartsAt");
+
+                    b.ToTable("community_goals");
+                });
+
             modelBuilder.Entity("Turbo.Database.Entities.Hotel.HotelSettingEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -5830,6 +5946,25 @@ namespace Turbo.Database.Migrations
                         .IsRequired();
 
                     b.Navigation("GuildEntity");
+
+                    b.Navigation("PlayerEntity");
+                });
+
+            modelBuilder.Entity("Turbo.Database.Entities.Hotel.CommunityGoalContributionEntity", b =>
+                {
+                    b.HasOne("Turbo.Database.Entities.Hotel.CommunityGoalEntity", "GoalEntity")
+                        .WithMany()
+                        .HasForeignKey("GoalEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Turbo.Database.Entities.Players.PlayerEntity", "PlayerEntity")
+                        .WithMany()
+                        .HasForeignKey("PlayerEntityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("GoalEntity");
 
                     b.Navigation("PlayerEntity");
                 });
