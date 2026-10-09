@@ -3277,6 +3277,18 @@ namespace Turbo.Database.Migrations
                         .HasColumnType("varchar(64)")
                         .HasColumnName("extra_data_id");
 
+                    b.Property<int?>("ForumMessageId")
+                        .HasColumnType("int")
+                        .HasColumnName("forum_message_id");
+
+                    b.Property<int?>("ForumThreadEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("forum_thread_id");
+
+                    b.Property<int?>("GuildEntityId")
+                        .HasColumnType("int")
+                        .HasColumnName("guild_id");
+
                     b.Property<int?>("ItemEntityId")
                         .HasColumnType("int")
                         .HasColumnName("item_id");
