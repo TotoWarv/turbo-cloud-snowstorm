@@ -568,6 +568,62 @@ namespace Turbo.Database.Migrations
                     b.ToTable("bonus_rare_receipts");
                 });
 
+            modelBuilder.Entity("Turbo.Database.Entities.Catalog.CatalogBackupEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Automatic")
+                        .HasColumnType("tinyint(1)")
+                        .HasColumnName("automatic");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime(6)")
+                        .HasColumnName("created_at");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<DateTime>("CreatedAt"));
+
+                    b.Property<byte[]>("Data")
+                        .IsRequired()
+                        .HasColumnType("longblob")
+                        .HasColumnName("data");
+
+                    b.Property<int>("FeaturedItems")
+                        .HasColumnType("int")
+                        .HasColumnName("featured_items");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Offers")
+                        .HasColumnType("int")
+                        .HasColumnName("offers");
+
+                    b.Property<int>("Pages")
+                        .HasColumnType("int")
+                        .HasColumnName("pages");
+
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("int")
+                        .HasColumnName("player_id");
+
+                    b.Property<int>("Products")
+                        .HasColumnType("int")
+                        .HasColumnName("products");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("catalog_backups");
+                });
+
             modelBuilder.Entity("Turbo.Database.Entities.Catalog.CatalogFeaturedItemEntity", b =>
                 {
                     b.Property<int>("Id")
